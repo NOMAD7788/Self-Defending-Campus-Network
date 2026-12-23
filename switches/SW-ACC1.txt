@@ -1,0 +1,199 @@
+SW-ACC1#show running-config
+Building configuration...
+
+Current configuration : 3243 bytes
+!
+! Last configuration change at 10:57:05 UTC Wed Dec 23 2026 by admin
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+service compress-config
+!
+hostname SW-ACC1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+logging discriminator EXCESS severity drops 6 msg-body drops EXCESSCOLL
+logging buffered 50000
+logging console warnings
+enable secret 5 $1$qbb/$IyNc/bgBUMBszO.X6A4wc.
+!
+username admin privilege 15 secret 5 $1$EoG2$Mxxkuo/OPfVLzg8m3.nrP/
+aaa new-model
+!
+!
+aaa group server radius RAD-GRP
+ server name RADIUS1
+!
+aaa authentication login default local
+aaa authentication dot1x default group RAD-GRP
+aaa authorization network default group RAD-GRP
+!
+!
+!
+!
+!
+!
+aaa session-id common
+!
+!
+!
+!
+!
+no ip icmp rate-limit unreachable
+!
+!
+!
+no ip domain-lookup
+ip domain-name sdcn.local
+ip cef
+no ipv6 cef
+!
+!
+dot1x system-auth-control
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ switchport trunk allowed vlan 10,20,30,99
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport mode trunk
+!
+interface Ethernet0/1
+ switchport access vlan 20
+ switchport mode access
+ duplex full
+ authentication port-control auto
+ dot1x pae authenticator
+ dot1x timeout tx-period 5
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet0/2
+ switchport access vlan 20
+ switchport mode access
+ authentication port-control auto
+ dot1x pae authenticator
+ dot1x timeout tx-period 5
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet0/3
+ switchport access vlan 20
+ switchport mode access
+ authentication port-control auto
+ dot1x pae authenticator
+ dot1x timeout tx-period 5
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet1/0
+ switchport access vlan 20
+ switchport mode access
+ authentication port-control auto
+ dot1x pae authenticator
+ dot1x timeout tx-period 5
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface Ethernet1/1
+!
+interface Ethernet1/2
+ shutdown
+!
+interface Ethernet1/3
+ shutdown
+!
+interface Ethernet2/0
+ shutdown
+!
+interface Ethernet2/1
+ shutdown
+!
+interface Ethernet2/2
+ shutdown
+!
+interface Ethernet2/3
+ shutdown
+!
+interface Ethernet3/0
+ shutdown
+!
+interface Ethernet3/1
+ shutdown
+!
+interface Ethernet3/2
+ shutdown
+!
+interface Ethernet3/3
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan30
+ ip address 10.10.30.3 255.255.255.0
+!
+ip default-gateway 10.10.30.1
+ip forward-protocol nd
+!
+ip tcp synwait-time 5
+ip http server
+ip http secure-server
+!
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+!
+ip radius source-interface Vlan30
+!
+!
+!
+!
+radius server RADIUS1
+ address ipv4 10.10.30.10 auth-port 1812 acct-port 1813
+ key Sdcn2026RadKey
+!
+!
+control-plane
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ transport input ssh
+!
+!
+monitor session 1 source interface Et0/1 - 3 , Et1/0
+monitor session 1 destination interface Et1/1
+!
+!
+end
