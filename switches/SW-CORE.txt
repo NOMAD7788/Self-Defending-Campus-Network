@@ -1,0 +1,164 @@
+SW-CORE#show running-config
+Building configuration...
+
+Current configuration : 2355 bytes
+!
+version 15.1
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+service compress-config
+!
+hostname SW-CORE
+!
+boot-start-marker
+boot-end-marker
+!
+!
+logging discriminator EXCESS severity drops 6 msg-body drops EXCESSCOLL
+logging buffered 50000
+logging console discriminator EXCESS
+enable secret 4 qvNok3zhh6KMxY8zcea3NQgdrurYn5Ay5Tp225Ys5KY
+!
+username admin privilege 15 secret 4 u4xse8D8w9MBXbHZZ0eaq4r/IAow.nC8vmKrohTXfAQ
+no aaa new-model
+no ip icmp rate-limit unreachable
+!
+ip cef
+!
+!
+no ip domain-lookup
+ip domain-name sdcn.local
+no ipv6 cef
+ipv6 multicast rpf use-bgp
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 10,20,30,99,999 priority 24576
+!
+!
+!
+!
+vlan internal allocation policy ascending
+!
+ip tcp synwait-time 5
+ip ssh version 2
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,99
+ switchport mode trunk
+ duplex auto
+!
+interface Ethernet0/1
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,99
+ switchport mode trunk
+ duplex auto
+!
+interface Ethernet0/2
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30
+ switchport mode trunk
+ duplex auto
+!
+interface Ethernet0/3
+ duplex auto
+!
+interface Ethernet1/0
+ shutdown
+ duplex auto
+!
+interface Ethernet1/1
+ shutdown
+ duplex auto
+!
+interface Ethernet1/2
+ shutdown
+ duplex auto
+!
+interface Ethernet1/3
+ shutdown
+ duplex auto
+!
+interface Ethernet2/0
+ shutdown
+ duplex auto
+!
+interface Ethernet2/1
+ shutdown
+ duplex auto
+!
+interface Ethernet2/2
+ shutdown
+ duplex auto
+!
+interface Ethernet2/3
+ shutdown
+ duplex auto
+!
+interface Ethernet3/0
+ shutdown
+ duplex auto
+!
+interface Ethernet3/1
+ shutdown
+ duplex auto
+!
+interface Ethernet3/2
+ shutdown
+ duplex auto
+!
+interface Ethernet3/3
+ shutdown
+ duplex auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan30
+ ip address 10.10.30.2 255.255.255.0
+!
+ip default-gateway 10.10.30.1
+!
+no ip http server
+!
+!
+!
+!
+!
+control-plane
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login local
+ transport input ssh
+!
+end
